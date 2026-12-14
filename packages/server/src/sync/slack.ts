@@ -247,6 +247,7 @@ export class SlackSync {
         // reply" on every ingest path (realtime roots carry no thread_ts).
         const threadTs = msg.thread_ts && msg.thread_ts !== ts ? msg.thread_ts : null;
         const result = db.insert(slackMessages).values({
+          accountId: this.accountInfo?.userId,
           messageId: ts,
           channelId,
           channelName,
@@ -361,6 +362,7 @@ export class SlackSync {
           if (!ts || ts === rootTs || msg.type !== 'message') continue;
           const userId = msg.user || msg.bot_id || '';
           const result = db.insert(slackMessages).values({
+            accountId: this.accountInfo?.userId,
             messageId: ts,
             channelId,
             channelName,
@@ -531,6 +533,7 @@ export class SlackSync {
 
       const threadTs = (event.thread_ts as string) || null;
       const result = db.insert(slackMessages).values({
+        accountId: this.accountInfo?.userId,
         messageId: ts,
         channelId,
         channelName,

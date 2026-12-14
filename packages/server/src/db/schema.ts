@@ -22,6 +22,7 @@ export const accounts = sqliteTable('accounts', {
 // ─── Messages ────────────────────────────────────────────────────────────────
 
 export const telegramMessages = sqliteTable('telegram_messages', {
+  accountId: text('account_id'),
   id: integer('id').primaryKey({ autoIncrement: true }),
   messageId: integer('message_id').notNull(),
   chatId: integer('chat_id').notNull(),
@@ -40,6 +41,7 @@ export const telegramMessages = sqliteTable('telegram_messages', {
 }));
 
 export const discordMessages = sqliteTable('discord_messages', {
+  accountId: text('account_id'),
   id: integer('id').primaryKey({ autoIncrement: true }),
   messageId: text('message_id').notNull(),
   channelId: text('channel_id').notNull(),
@@ -59,6 +61,7 @@ export const discordMessages = sqliteTable('discord_messages', {
 }));
 
 export const slackMessages = sqliteTable('slack_messages', {
+  accountId: text('account_id'),
   id: integer('id').primaryKey({ autoIncrement: true }),
   messageId: text('message_id').notNull(),
   channelId: text('channel_id').notNull(),
