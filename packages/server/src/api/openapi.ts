@@ -32,6 +32,7 @@ import { mergeGeneratedPaths, mergeGeneratedSchemas } from './openapi-registry.j
 // but this file must not depend on that ordering.
 import './digest.js';
 import './messages.js';
+import './account-receipts.js';
 import './outbox.js';
 import './gmail.js';
 import './calendar.js';

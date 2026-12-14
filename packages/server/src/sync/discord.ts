@@ -185,6 +185,7 @@ export class DiscordSync {
 
     const db = getDb();
     const result = db.insert(discordMessages).values({
+      accountId: this.accountInfo?.userId,
       messageId,
       channelId,
       channelName,
@@ -403,6 +404,7 @@ export class DiscordSync {
           : null;
 
         const result = db.insert(discordMessages).values({
+          accountId: this.accountInfo?.userId,
           messageId: id,
           channelId: channel.id,
           channelName,

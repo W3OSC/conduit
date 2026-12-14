@@ -242,6 +242,7 @@ export class TelegramBridge {
 
           const db = getDb();
           const result = db.insert(telegramMessages).values({
+            accountId: this.accountInfo?.userId,
             messageId: msg.id,
             chatId: Number(chatId),
             chatName,
@@ -454,6 +455,7 @@ export class TelegramBridge {
           if (this._cancelRequested) break;
           if (!maxTs || msg.timestamp > maxTs) maxTs = msg.timestamp;
           const result = db.insert(telegramMessages).values({
+            accountId: this.accountInfo?.userId,
             messageId: parseInt(msg.message_id),
             chatId: parseInt(msg.chat_id),
             chatName: msg.chat_name,

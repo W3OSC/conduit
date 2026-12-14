@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { getConnectionManager, type ServiceName } from '../connections/manager.js';
 import { optionalAuth, writeAuditLog, type AuthedRequest } from '../auth/middleware.js';
 import messagesRouter from './messages.js';
+import accountReceiptsRouter from './account-receipts.js';
 import digestRouter from './digest.js';
 import outboxRouter from './outbox.js';
 import notifyRouter from './notify.js';
@@ -150,6 +151,7 @@ router.post('/sync/:service/cancel', optionalAuth, (req, res) => {
 });
 
 router.use('/', messagesRouter);
+router.use('/', accountReceiptsRouter);
 router.use('/digest', digestRouter);
 router.use('/outbox', outboxRouter);
 router.use('/notify', notifyRouter);
